@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artisan Walls — Horizontal Wall Paintings</title>
+    <meta
+      name="description"
+      content="A deployable static e-commerce collection page for horizontal wall paintings, built with HTML, CSS, and vanilla JavaScript."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="top-strip">
+      <div class="container strip-inner">
+        <span>Trusted by 700,000+ customers</span>
+        <span>Next-day dispatch across India</span>
+        <span>100% secure payments</span>
+      </div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="#" class="brand">
+          <div class="brand-mark">A</div>
+          <div>
+            <strong>Artisan Walls</strong>
+            <small>Luxury wall art</small>
+          </div>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary">
+          <a href="#collection">Collection</a>
+          <a href="#best-sellers">Best Sellers</a>
+          <a href="#size-guide">Size Guide</a>
+          <a href="#why-us">Why Us</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-btn" id="searchToggle" aria-label="Open search">⌕</button>
+          <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+            ♡<span class="count-badge" id="wishlistCount">0</span>
+          </button>
+          <button class="icon-btn" aria-label="Cart">🛒</button>
+          <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+        </div>
+      </div>
+
+      <div class="search-bar container hidden" id="searchBar">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search paintings, themes, rooms..."
+          aria-label="Search products"
+        />
+      </div>
+
+      <div class="mobile-drawer" id="mobileDrawer">
+        <div class="mobile-drawer-card">
+          <div class="mobile-drawer-top">
+            <strong>Browse</strong>
+            <button class="icon-btn" id="closeDrawer" aria-label="Close menu">✕</button>
+          </div>
+          <a href="#collection">Collection</a>
+          <a href="#best-sellers">Best Sellers</a>
+          <a href="#size-guide">Size Guide</a>
+          <a href="#why-us">Why Us</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Horizontal Wall Paintings</p>
+            <h1>Premium wall art that gives your room a focal point.</h1>
+            <p class="hero-text">
+              Inspired by modern décor storefronts, rebuilt with a cleaner UX: faster browse,
+              sticky filters, quick view, theme chips, room-based discovery, and GitHub-ready code.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#collection" class="btn btn-primary">Shop collection</a>
+              <a href="#size-guide" class="btn btn-secondary">Wall size guide</a>
+            </div>
+
+            <div class="hero-points">
+              <div>
+                <strong>4.8/5</strong>
+                <span>Average rating</span>
+              </div>
+              <div>
+                <strong>48 hrs</strong>
+                <span>Fast dispatch</span>
+              </div>
+              <div>
+                <strong>Free UX</strong>
+                <span>Quick filters & search</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="frame frame-large">
+              <div class="art art-horses"></div>
+            </div>
+            <div class="frame frame-small frame-top">
+              <div class="art art-buddha"></div>
+            </div>
+            <div class="frame frame-small frame-bottom">
+              <div class="art art-abstract"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container trust-row" id="why-us">
+        <div class="trust-card">
+          <span class="trust-icon">✓</span>
+          <div>
+            <strong>Ready to deploy</strong>
+            <p>Pure HTML, CSS and vanilla JavaScript. No backend required.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <span class="trust-icon">⚡</span>
+          <div>
+            <strong>Cleaner shopping UX</strong>
+            <p>Search, sort, quick view, wishlist, chips, and mobile drawer.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <span class="trust-icon">🎨</span>
+          <div>
+            <strong>Premium visual language</strong>
+            <p>Neutral luxury palette built for décor and painting collections.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container breadcrumbs-wrap">
+        <div class="breadcrumbs">
+          <a href="#">Home</a>
+          <span>/</span>
+          <a href="#">Paintings</a>
+          <span>/</span>
+          <span>Horizontal Wall Paintings</span>
+        </div>
+      </section>
+
+      <section class="container collection-layout" id="collection">
+        <aside class="filters-panel" id="filtersPanel">
+          <div class="filters-sticky">
+            <div class="panel-head">
+              <h2>Filter</h2>
+              <button class="text-btn" id="resetFilters">Reset</button>
+            </div>
+
+            <div class="filter-block">
+              <label for="themeFilter">Theme</label>
+              <select id="themeFilter">
+                <option value="all">All themes</option>
+                <option value="spiritual">Spiritual</option>
+                <option value="nature">Nature</option>
+                <option value="abstract">Abstract</option>
+                <option value="animals">Animals</option>
+              </select>
+            </div>
+
+            <div class="filter-block">
+              <label for="roomFilter">Room</label>
+              <select id="roomFilter">
+                <option value="all">All rooms</option>
+                <option value="living room">Living Room</option>
+                <option value="bedroom">Bedroom</option>
+                <option value="office">Office</option>
+              </select>
+            </div>
+
+            <div class="filter-block">
+              <label for="priceFilter">Budget</label>
+              <select id="priceFilter">
+                <option value="all">All prices</option>
+                <option value="under2700">Under ₹2,700</option>
+                <option value="under3000">Under ₹3,000</option>
+                <option value="premium">₹3,000 and above</option>
+              </select>
+            </div>
+
+            <div class="filter-block">
+              <span class="label-title">Popular tags</span>
+              <div class="chips" id="themeChips">
+                <button class="chip active" data-chip="all">All</button>
+                <button class="chip" data-chip="buddha">Buddha</button>
+                <button class="chip" data-chip="horses">Horses</button>
+                <button class="chip" data-chip="radha krishna">Radha Krishna</button>
+                <button class="chip" data-chip="abstract">Abstract</button>
+              </div>
+            </div>
+
+            <div class="filter-note">
+              <strong>UX improvement:</strong>
+              <p>
+                In the reference store, discovery is content-rich but crowded. This version makes
+                browsing easier by keeping filters persistent and product actions immediate.
+              </p>
+            </div>
+          </div>
+        </aside>
+
+        <div class="collection-main">
+          <div class="collection-toolbar">
+            <div>
+              <p class="eyebrow small">Collection</p>
+              <h2>Horizontal Wall Paintings</h2>
+              <p class="muted" id="resultsText">Showing 8 paintings</p>
+            </div>
+
+            <div class="toolbar-actions">
+              <button class="filter-toggle" id="filterToggle">Filters</button>
+              <label class="sort-label">
+                <span>Sort by</span>
+                <select id="sortFilter">
+                  <option value="featured">Featured</option>
+                  <option value="priceLow">Price: Low to High</option>
+                  <option value="priceHigh">Price: High to Low</option>
+                  <option value="rating">Top Rated</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="highlight-banner">
+            <div>
+              <strong>Need help choosing?</strong>
+              <p>Use quick view to compare themes, ratings, and room fit before you decide.</p>
+            </div>
+            <a href="#size-guide" class="btn btn-secondary small">See size guide</a>
+          </div>
+
+          <div class="product-grid" id="productGrid"></div>
+
+          <div class="empty-state hidden" id="emptyState">
+            <h3>No paintings match your filters.</h3>
+            <p>Try a different theme, room, budget or search term.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container size-guide" id="size-guide">
+        <div class="section-heading">
+          <p class="eyebrow small">Size Guide</p>
+          <h2>Match the artwork to your wall and room.</h2>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h3>Small wall</h3>
+            <p>Ideal for side walls, reading nooks, entry corners.</p>
+            <span>Approx. 24–36 inches</span>
+          </div>
+          <div class="guide-card featured">
+            <h3>Statement wall</h3>
+            <p>Best for living room focal walls and above sofas or beds.</p>
+            <span>Approx. 40–60 inches</span>
+          </div>
+          <div class="guide-card">
+            <h3>Office wall</h3>
+            <p>Balanced width for desks, reception zones and creative studios.</p>
+            <span>Approx. 30–48 inches</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="container best-sellers" id="best-sellers">
+        <div class="section-heading inline">
+          <div>
+            <p class="eyebrow small">Best sellers</p>
+            <h2>What customers click first.</h2>
+          </div>
+          <a href="#collection" class="btn btn-secondary small">Browse all</a>
+        </div>
+
+        <div class="best-seller-row" id="bestSellerRow"></div>
+      </section>
+
+      <section class="container faq-section" id="faq">
+        <div class="section-heading">
+          <p class="eyebrow small">FAQ</p>
+          <h2>Common buying questions</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Can I deploy this directly on GitHub Pages?</summary>
+            <p>Yes. Upload the folder as-is to a GitHub repository and enable GitHub Pages.</p>
+          </details>
+          <details>
+            <summary>Does this need React or a backend?</summary>
+            <p>No. This version is static and uses only HTML, CSS and JavaScript.</p>
+          </details>
+          <details>
+            <summary>Can I replace the placeholder art with real product images later?</summary>
+            <p>Yes. Swap the art blocks with real image tags or CDN-hosted product media anytime.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand footer-brand">
+            <div class="brand-mark">A</div>
+            <div>
+              <strong>Artisan Walls</strong>
+              <small>Luxury wall art</small>
+            </div>
+          </div>
+          <p class="footer-copy">
+            A premium static UI inspired by collection-driven décor stores, rebuilt for cleaner
+            discovery and GitHub deployment.
+          </p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <a href="#collection">Horizontal Paintings</a>
+          <a href="#best-sellers">Best Sellers</a>
+          <a href="#size-guide">Size Guide</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="#faq">FAQ</a>
+          <a href="#">Track Order</a>
+          <a href="#">Contact</a>
+        </div>
+        <div>
+          <h4>Deployment</h4>
+          <a href="README.md">How to deploy</a>
+          <a href="#">GitHub Pages</a>
+          <a href="#">Netlify</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 Artisan Walls. Static UI demo.</span>
+        <span>Built with HTML, CSS and JavaScript.</span>
+      </div>
+    </footer>
+
+    <dialog class="quick-view" id="quickViewModal">
+      <div class="quick-view-grid">
+        <button class="close-modal" id="closeModal" aria-label="Close">✕</button>
+        <div class="quick-view-art" id="quickViewArt"></div>
+        <div class="quick-view-copy">
+          <p class="eyebrow small">Quick View</p>
+          <h3 id="modalTitle"></h3>
+          <div class="modal-meta">
+            <span id="modalRating"></span>
+            <span id="modalRoom"></span>
+            <span id="modalTheme"></span>
+          </div>
+          <div class="price-row">
+            <strong id="modalPrice"></strong>
+            <span id="modalOldPrice"></span>
+          </div>
+          <p id="modalDescription"></p>
+          <div class="modal-actions">
+            <button class="btn btn-primary">Add to cart</button>
+            <button class="btn btn-secondary" id="modalWishlistBtn">Save</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
